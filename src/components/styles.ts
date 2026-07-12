@@ -1,0 +1,82 @@
+const row: React.CSSProperties = {
+  display: 'grid',
+  gap: 7,
+  marginBottom: 12,
+}
+
+const button: React.CSSProperties = {
+  border: '1px solid #d8dee9',
+  borderRadius: 6,
+  background: '#f8fafc',
+  color: '#1f2937',
+  padding: '8px 10px',
+  cursor: 'pointer',
+}
+
+export const styles = {
+  row,
+  button,
+  panel: {
+    position: 'fixed',
+    top: 72,
+    right: 20,
+    zIndex: 999999,
+    width: 420,
+    maxWidth: 'calc(100vw - 32px)',
+    maxHeight: 'calc(100vh - 100px)',
+    overflow: 'auto',
+    background: '#ffffff',
+    color: '#1f2937',
+    border: '1px solid #d8dee9',
+    borderRadius: 8,
+    boxShadow: '0 18px 45px rgba(15,23,42,.22)',
+    padding: 16,
+    font: '14px/1.45 system-ui, sans-serif',
+  } satisfies React.CSSProperties,
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 14,
+  } satisfies React.CSSProperties,
+  tabs: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(4, 1fr)',
+    gap: 4,
+    padding: 4,
+    border: '1px solid #e5e7eb',
+    borderRadius: 8,
+    background: '#f3f4f6',
+    marginBottom: 14,
+  } satisfies React.CSSProperties,
+  section: {
+    display: 'grid',
+    gap: 12,
+  } satisfies React.CSSProperties,
+  sectionTitle: {
+    margin: '2px 0 0',
+    fontSize: 13,
+    fontWeight: 700,
+    color: '#64748b',
+    textTransform: 'uppercase',
+    letterSpacing: '.04em',
+  } satisfies React.CSSProperties,
+  input: {
+    width: '100%',
+    boxSizing: 'border-box',
+    border: '1px solid #d8dee9',
+    borderRadius: 6,
+    padding: '7px 9px',
+    color: '#111827',
+    background: '#fff',
+  } satisfies React.CSSProperties,
+  checkbox: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
+    padding: '8px 10px',
+    border: '1px solid #e5e7eb',
+    borderRadius: 6,
+    background: '#f8fafc',
+  } satisfies React.CSSProperties,
+}
