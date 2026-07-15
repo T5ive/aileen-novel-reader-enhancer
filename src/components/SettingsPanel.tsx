@@ -70,6 +70,7 @@ export function SettingsPanel({
           <Checkbox checked={settings.hideComment} label="Hide comments" onChange={(hideComment) => updateSettings({ hideComment })} />
           <Checkbox checked={settings.hideFooter} label="Hide footer" onChange={(hideFooter) => updateSettings({ hideFooter })} />
           <Checkbox checked={settings.hideSelectView} label="Hide chapter select" onChange={(hideSelectView) => updateSettings({ hideSelectView })} />
+          <Checkbox checked={settings.hideTextChapterToolbar} label="Hide text chapter toolbar" onChange={(hideTextChapterToolbar) => updateSettings({ hideTextChapterToolbar })} />
           <Checkbox checked={settings.download} label="Download button" onChange={(download) => updateSettings({ download })} />
           <button type="button" onClick={resetToDefault} style={{ ...styles.button, background: '#fee2e2', borderColor: '#fecaca', color: '#991b1b' }}>
             Reset default

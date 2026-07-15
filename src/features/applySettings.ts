@@ -223,6 +223,7 @@ export function applySettings(settings: Settings) {
 
   hide('.site-footer', settings.hideFooter)
   hide('.select-view', settings.hideSelectView)
+  hide('#text-chapter-toolbar', settings.hideTextChapterToolbar)
   hideComments(settings.hideComment)
   syncDownloadButton(settings.download)
   applyThemeChrome(settings)

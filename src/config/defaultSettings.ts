@@ -18,5 +18,6 @@ export const defaultSettings: Settings = {
   hideComment: true,
   hideFooter: true,
   hideSelectView: true,
+  hideTextChapterToolbar: true,
   download: true,
 }

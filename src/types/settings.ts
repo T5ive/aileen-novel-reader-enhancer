@@ -16,6 +16,7 @@ export type Settings = {
   hideComment: boolean
   hideFooter: boolean
   hideSelectView: boolean
+  hideTextChapterToolbar: boolean
   download: boolean
 }
 
