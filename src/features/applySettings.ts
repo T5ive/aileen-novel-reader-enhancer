@@ -1,57 +1,7 @@
 import type { Settings } from '../types/settings'
-import { downloadChapter } from './downloadChapter'
 
 function important(element: Element, property: string, value: string) {
   ;(element as HTMLElement).style.setProperty(property, value, 'important')
-}
-
-function applyCustomFont(settings: Settings) {
-  const id = 'aileen-reader-custom-font'
-  const existing = document.getElementById(id)
-  const fontUrl = settings.fontUrl.trim()
-
-  if (!fontUrl) {
-    existing?.remove()
-    return settings.fontFamily
-  }
-
-  if (existing?.getAttribute('data-url') === fontUrl) {
-    return settings.fontFamily
-  }
-
-  const style = document.createElement('style')
-  existing?.remove()
-  style.id = id
-  style.setAttribute('data-url', fontUrl)
-  style.textContent = `
-    @font-face {
-      font-family: CustomReaderFont;
-      src: url(${JSON.stringify(fontUrl)});
-      font-display: swap;
-    }
-  `
-  document.head.appendChild(style)
-  return `CustomReaderFont, ${settings.fontFamily}`
-}
-
-function applyFontStylesheet(settings: Settings) {
-  const id = 'aileen-reader-font-stylesheet'
-  const existing = document.getElementById(id)
-  const fontCssUrl = settings.fontCssUrl.trim()
-
-  if (!fontCssUrl) {
-    existing?.remove()
-    return
-  }
-
-  if (existing?.getAttribute('href') === fontCssUrl) return
-
-  existing?.remove()
-  const link = document.createElement('link')
-  link.id = id
-  link.rel = 'stylesheet'
-  link.href = fontCssUrl
-  document.head.appendChild(link)
 }
 
 function hide(selector: string, hidden: boolean) {
@@ -62,65 +12,6 @@ function hide(selector: string, hidden: boolean) {
 
 function hideComments(hidden: boolean) {
   hide('.main-col-inner > .row', hidden)
-}
-
-function syncDownloadButton(enabled: boolean) {
-  const id = 'aileen-reader-download'
-  document.getElementById(id)?.remove()
-  if (!enabled) return
-
-  const actions = document.querySelector('.action_list_icon')
-  if (!actions) return
-
-  const li = document.createElement('li')
-  li.id = id
-  li.innerHTML = '<a href="#" title="Download chapter"><i class="icon ion-md-download"></i></a>'
-  li.querySelector('a')?.addEventListener('click', (event) => {
-    event.preventDefault()
-    downloadChapter()
-  })
-  actions.appendChild(li)
-}
-
-const unicodeMap: Record<string, string> = {
-  '\uE200': '\u0E01',
-  '\uE201': '\u0E07',
-  '\uE202': '\u0E08',
-  '\uE203': '\u0E14',
-  '\uE204': '\u0E04',
-  '\uE205': '\u0E19',
-  '\uE206': '\u0E21',
-  '\uE207': '\u0E23',
-}
-
-function decodeSecuredContent() {
-  document.querySelectorAll('.secured-content').forEach((container) => {
-    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT)
-
-    while (walker.nextNode()) {
-      const node = walker.currentNode
-      node.nodeValue = (node.nodeValue || '').replace(
-        /[\uE200-\uE207]/g,
-        (char) => unicodeMap[char] || char,
-      )
-    }
-  })
-}
-
-let decodeTimers: number[] = []
-
-function syncDecoder(enabled: boolean) {
-  decodeTimers.forEach((timer) => window.clearTimeout(timer))
-  decodeTimers = []
-
-  if (!enabled) {
-    return
-  }
-
-  decodeSecuredContent()
-  decodeTimers = [300, 1000].map((delay) =>
-    window.setTimeout(decodeSecuredContent, delay),
-  )
 }
 
 function applyThemeChrome(settings: Settings) {
@@ -165,21 +56,15 @@ function applyThemeChrome(settings: Settings) {
 }
 
 export function applySettings(settings: Settings) {
-  if (!document.querySelector('.secured-content')) {
-    syncDecoder(false)
-    syncDownloadButton(false)
+  if (!document.querySelector('.entry-content')) {
     return false
   }
 
   const width =
     settings.contentWidth === 0 ? '100%' : `${settings.contentWidth}px`
-  applyFontStylesheet(settings)
-  const fontFamily = applyCustomFont(settings)
   const textBlocks = document.querySelectorAll(
-    '.reading-content, .reading-content p, .secured-content, .secured-content p',
+    '.reading-content, .reading-content p, .entry-content, .entry-content p',
   )
-
-  syncDecoder(settings.fontKey !== 'default')
 
   document.body.style.setProperty(
     'background',
@@ -188,7 +73,7 @@ export function applySettings(settings: Settings) {
   )
 
   document
-    .querySelectorAll('.content-area, .reading-content, .secured-content')
+    .querySelectorAll('.content-area, .reading-content, .entry-content')
     .forEach((element) => important(element, 'background', settings.backgroundColor))
 
   document.querySelectorAll('.content-area .container').forEach((element) => {
@@ -198,7 +83,6 @@ export function applySettings(settings: Settings) {
 
   textBlocks.forEach((element) => {
     ;(element as HTMLElement).lang = 'th'
-    important(element, 'font-family', fontFamily)
     important(element, 'font-size', `${settings.fontSize}px`)
     important(element, 'font-weight', String(settings.fontWeight))
     important(element, 'line-height', String(settings.lineHeight))
@@ -217,15 +101,10 @@ export function applySettings(settings: Settings) {
     important(element, 'padding-inline', `${settings.padding}px`)
   })
 
-  document
-    .querySelectorAll('.secured-content, .secured-content *')
-    .forEach((element) => important(element, 'font-family', fontFamily))
-
   hide('.site-footer', settings.hideFooter)
   hide('.select-view', settings.hideSelectView)
   hide('#text-chapter-toolbar', settings.hideTextChapterToolbar)
-  hideComments(settings.hideComment)
-  syncDownloadButton(settings.download)
+  hideComments(settings.hideComment)  
   applyThemeChrome(settings)
   return true
 }

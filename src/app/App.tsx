@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { defaultSettings } from '../config/defaultSettings'
-import { fontOptions } from '../config/fontOptions'
 import { SettingsPanel } from '../components/SettingsPanel'
 import { applySettings } from '../features/applySettings'
 import type { SavedTheme, Settings } from '../types/settings'
@@ -10,22 +9,7 @@ const SETTINGS_KEY = 'aileen-reader-settings'
 const THEMES_KEY = 'aileen-reader-themes'
 
 function loadSettings() {
-  const settings = loadObject(SETTINGS_KEY, defaultSettings)
-  return normalizeSettings(settings)
-}
-
-function normalizeSettings(settings: Settings) {
-  const font = fontOptions.find((option) => option.key === settings.fontKey)
-  if (font) return { ...defaultSettings, ...settings }
-
-  return {
-    ...defaultSettings,
-    ...settings,
-    fontKey: 'default',
-    fontFamily: defaultSettings.fontFamily,
-    fontCssUrl: '',
-    fontUrl: '',
-  }
+  return loadObject(SETTINGS_KEY, defaultSettings)
 }
 
 function retryUntilDone(action: () => boolean) {
@@ -95,7 +79,7 @@ export function App() {
       themeName={themeName}
       setThemeName={setThemeName}
       updateSettings={updateSettings}
-      loadTheme={(themeSettings) => setSettings(normalizeSettings(themeSettings))}
+      loadTheme={(themeSettings) => setSettings(themeSettings)}
       saveTheme={saveTheme}
       resetToDefault={() => setSettings(defaultSettings)}
       onClose={() => setOpen(false)}

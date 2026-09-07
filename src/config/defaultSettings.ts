@@ -2,7 +2,7 @@ import type { Settings } from '../types/settings'
 
 export const defaultSettings: Settings = {
   fontKey: 'default',
-  fontFamily: 'K2D, K2D-Regulaar, sans-serif',
+  fontFamily: '',
   fontCssUrl: '',
   fontUrl: '',
   fontSize: 18,

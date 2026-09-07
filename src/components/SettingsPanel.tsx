@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { fontOptions } from '../config/fontOptions'
 import { themePresets } from '../config/themePresets'
 import type { SavedTheme, Settings } from '../types/settings'
 import { Color, Range } from './controls'
@@ -81,60 +80,6 @@ export function SettingsPanel({
       {activeTab === 'text' && (
         <div style={styles.section}>
           <p style={styles.sectionTitle}>Typography</p>
-          <div style={styles.row}>
-            <label>Font</label>
-            <select
-              value={settings.fontKey}
-              style={styles.input}
-              onChange={(event) => {
-                const font = fontOptions.find((option) => option.key === event.target.value)
-                if (!font) return
-                updateSettings({
-                  fontKey: font.key,
-                  fontFamily: font.family,
-                  fontCssUrl: font.cssUrl,
-                  fontUrl: font.url,
-                })
-              }}
-            >
-              {fontOptions.map((font) => (
-                <option key={font.key} value={font.key}>
-                  {font.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          {settings.fontKey === 'custom' && (
-            <>
-              <div style={styles.row}>
-                <label>Font family</label>
-                <input
-                  value={settings.fontFamily}
-                  placeholder="'Noto Sans Thai', sans-serif"
-                  style={styles.input}
-                  onChange={(event) => updateSettings({ fontFamily: event.target.value })}
-                />
-              </div>
-              <div style={styles.row}>
-                <label>Google/CSS URL</label>
-                <input
-                  value={settings.fontCssUrl}
-                  placeholder="https://fonts.googleapis.com/css2?family=..."
-                  style={styles.input}
-                  onChange={(event) => updateSettings({ fontCssUrl: event.target.value })}
-                />
-              </div>
-              <div style={styles.row}>
-                <label>Font file URL</label>
-                <input
-                  value={settings.fontUrl}
-                  placeholder="https://example.com/font.woff2"
-                  style={styles.input}
-                  onChange={(event) => updateSettings({ fontUrl: event.target.value })}
-                />
-              </div>
-            </>
-          )}
           <Range label="Size" min={12} max={80} step={1} value={settings.fontSize} onChange={(fontSize) => updateSettings({ fontSize })} />
           <Range label="Weight" min={300} max={900} step={100} value={settings.fontWeight} onChange={(fontWeight) => updateSettings({ fontWeight })} />
           <Range label="Line height" min={1} max={3} step={0.1} value={settings.lineHeight} onChange={(lineHeight) => updateSettings({ lineHeight })} />

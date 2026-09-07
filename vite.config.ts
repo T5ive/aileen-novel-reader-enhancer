@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 const banner = `// ==UserScript==
 // @name         Aileen Novel Reader Enhancer
 // @namespace    https://github.com/T5ive/
-// @version      1.1.0
+// @version      1.2.0
 // @description  Reader settings for aileen-novel.online
 // @author       T5ive
 // @match        https://aileen-novel.online/novel/*
